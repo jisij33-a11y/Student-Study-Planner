@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Study Planner</h1>
+        <p>Organize your studies and achieve your goals!</p>
+    </header>
+
+    <main>
+
+        <h2>My Dashboard</h2>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Tasks</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed Tasks</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Study Progress</h3>
+                <p id="progressPercentage">0%</p>
+                <progress id="progressBar" value="0" max="100"></progress>
+            </div>
+
+        </section>
+
+        <section class="task-form">
+            <h2>Add New Study Task</h2>
+
+            <input type="text" id="taskName"
+                placeholder="Enter task name">
+
+            <input type="date" id="taskDate">
+            <select id="taskPriority">
+    <option value="High">High Priority</option>
+    <option value="Medium" selected>Medium Priority</option>
+    <option value="Low">Low Priority</option>
+</select>
+
+            <button onclick="addTask()">Add Task</button>
+        </section>
+
+        <section class="task-section">
+
+            <h2>My Study Tasks</h2>
+
+            <input type="text" id="searchTask"
+                placeholder="Search your tasks..."
+                oninput="displayTasks()">
+
+            <div class="filters">
+                <button onclick="filterTasks('all')">All Tasks</button>
+                <button onclick="filterTasks('pending')">Pending Tasks</button>
+                <button onclick="filterTasks('completed')">Completed Tasks</button>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <p id="emptyMessage"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Study Planner | Mini Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
